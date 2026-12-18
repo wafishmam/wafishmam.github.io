@@ -16,6 +16,8 @@ export type Repo = {
   archived?: boolean;
   homepage?: string | null;
   topics?: string[];
+  /** Date of the last commit that was real work: not a merge, not by a bot. */
+  worked_at: string;
 };
 
 export type GithubData = { repos: Repo[]; feed: FeedItem[]; ok: boolean; fetchedAt: string };
@@ -52,11 +54,41 @@ async function load(user: string): Promise<GithubData> {
           gh<Repo[]>(`/users/${user}/repos?sort=pushed&per_page=100`),
           gh<any[]>(`/users/${user}/events/public?per_page=30`),
         ]);
+    if (!fixture) {
+      await Promise.all(repos.map(async (r) => (r.worked_at = await lastRealWork(user, r))));
+    }
+    for (const r of repos) r.worked_at ??= r.pushed_at;
+    repos.sort((a, b) => Date.parse(b.worked_at) - Date.parse(a.worked_at));
     return { repos, feed: eventsToFeed(events), ok: true, fetchedAt };
   } catch (err) {
     // Never fail the deploy because GitHub hiccuped; the page has an offline state.
     console.warn(`[github] ${(err as Error).message}; rendering without live data`);
     return { repos: [], feed: [], ok: false, fetchedAt };
+  }
+}
+
+type Commit = {
+  parents: unknown[];
+  author: { login?: string; type?: string } | null;
+  commit: { author: { name: string; date: string } };
+};
+
+const isBot = (c: Commit) =>
+  c.author?.type === "Bot" || /\[bot\]$/i.test(c.author?.login ?? "") || /\[bot\]$/i.test(c.commit.author.name);
+
+/**
+ * GitHub's pushed_at moves whenever anything lands, including a merged Dependabot
+ * bump on a project untouched for years. Walk back to the newest commit that is
+ * neither a merge nor authored by a bot, and use its date instead.
+ */
+async function lastRealWork(user: string, r: Repo): Promise<string> {
+  try {
+    const commits = await gh<Commit[]>(`/repos/${user}/${r.name}/commits?per_page=50`);
+    const real = commits.find((c) => c.parents.length < 2 && !isBot(c));
+    // Nothing human in the last 50 commits: fall back to the oldest one we saw.
+    return (real ?? commits.at(-1))?.commit.author.date ?? r.pushed_at;
+  } catch {
+    return r.pushed_at; // empty repo or API hiccup
   }
 }
 

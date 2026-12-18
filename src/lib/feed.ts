@@ -62,9 +62,10 @@ export function relTime(iso: string, now = Date.now()): string {
 
 export type Status = "live" | "ready" | "archive";
 
-/** Rundown status, derived from the last push — never hand-set. */
-export function statusFor(pushedAt: string, now = Date.now()): Status {
-  const days = (now - new Date(pushedAt).getTime()) / 86400000;
+/** Rundown status, derived from the last real commit — never hand-set. */
+export function statusFor(workedAt: string, now = Date.now(), archived = false): Status {
+  if (archived) return "archive";
+  const days = (now - new Date(workedAt).getTime()) / 86400000;
   if (days <= 14) return "live";
   if (days <= 365) return "ready";
   return "archive";

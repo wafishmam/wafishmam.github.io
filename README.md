@@ -17,6 +17,10 @@ The top of the rundown (A block) fills itself:
 
 Titles and blurbs come from the repo's README (first heading and first paragraph) or its GitHub description; tags come from topics or dependencies. Override any of them in `overrides` in `src/data/site.ts`. Hide a repo with `excludeRepos`.
 
+## Status labels
+
+On air / Ready / Archive come from each repo's last real commit: merge commits and bot commits (e.g. Dependabot) are ignored, so merging a dependency bump doesn't make an old project look active. Repos archived on GitHub always show Archive.
+
 ## Local
 
 ```bash
