@@ -9,11 +9,13 @@ export const site = {
   linkedinUrl: "https://www.linkedin.com/in/wafi-ishmam-240146199/",
   email: "wafishmam@gmail.com",
   description:
-    "Software engineer building live news experiences. React, TypeScript, Next.js, AWS, and AI-native systems.",
+    "Full-stack software engineer who built live election and news experiences at NBCUniversal. React, TypeScript, Next.js, AWS, and AI-native systems.",
 
-  headline: "Building live news experiences for millions of viewers.",
+  // The word in `headlineAccent` is set in tally red. Keep it a word that appears in `headline`.
+  headline: "I built live news experiences for millions of viewers.",
+  headlineAccent: "live",
   intro:
-    "I'm a full-stack software engineer at NBCUniversal, where I build election coverage and interactive products for NBCNews.com and Telemundo.com. I work across React, TypeScript, Next.js, and AWS.",
+    "I'm a full-stack software engineer. At NBCUniversal, I built election coverage and interactive products for NBCNews.com and Telemundo.com, working across React, TypeScript, Next.js, and AWS.",
   sideProjects:
     "I'm also deeply interested in AI, especially in finding practical ways it can boost productivity and make everyday work easier. On the side, I build AI-powered projects that put language models to work. Most recently, I built a research agent that investigates news topics, and I'm currently developing a sentiment dashboard that ingests articles and scores how coverage is trending.",
 };
@@ -78,7 +80,7 @@ export const excludeRepos = [
 ];
 
 export const about = [
-  "I spent the last two years in NBCUniversal's Media Tech Associate program on the software engineering track, finishing on the Live & Interactive Experiences team within News Digital. There, I helped build the election coverage products that run on NBCNews.com and Telemundo.com during the biggest traffic nights of the year.",
+  "I spent two years in NBCUniversal's Media Tech Associate program on the software engineering track, finishing on the Live & Interactive Experiences team within News Digital. There, I helped build the election coverage products that run on NBCNews.com and Telemundo.com during the biggest traffic nights of the year.",
   "That work means shipping software where “live” isn't a buzzword: event-driven pipelines, static API patterns over S3, islands architecture for pages that have to stay fast under load. Outside of work I like building AI-powered tools end to end, like a LangGraph research agent and a sentiment dashboard fed by AWS SQS, to keep learning how these systems fit together.",
   "Off the clock: DIY hardware projects, a self-directed system design curriculum, and getting married this summer.",
 ];

@@ -67,6 +67,9 @@ const builtOn = new Date(gh.fetchedAt).toLocaleDateString("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York",
 });
 const title = `${site.name} | ${site.role}`;
+const accentAt = site.headline.indexOf(site.headlineAccent);
+const headBefore = site.headline.slice(0, accentAt);
+const headAfter = site.headline.slice(accentAt + site.headlineAccent.length);
 const ogImage = new URL("/og.png", Astro.site).href;
 const jsonLd = {
   "@context": "https://schema.org",
@@ -75,7 +78,7 @@ const jsonLd = {
   jobTitle: site.role,
   url: Astro.site?.href,
   sameAs: [ghUrl, site.linkedinUrl],
-  worksFor: { "@type": "Organization", name: "NBCUniversal" },
+  alumniOf: { "@type": "Organization", name: "NBCUniversal" },
 };
 ---
 <!doctype html>
@@ -131,7 +134,7 @@ const jsonLd = {
             <span class="slate-name">{site.name}</span>
             <span class="slate-meta">{site.role} · {site.location}</span>
           </p>
-          <h1 id="headline">Building <em>live</em> news experiences for millions of viewers.</h1>
+          <h1 id="headline">{accentAt < 0 ? site.headline : <Fragment>{headBefore}<em>{site.headlineAccent}</em>{headAfter}</Fragment>}</h1>
           <p class="lede">{site.intro}</p>
           <p class="lede lede-2">{site.sideProjects}</p>
           <div class="actions">
