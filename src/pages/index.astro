@@ -39,8 +39,8 @@ const featuredRows: Row[] = await Promise.all(
       slug: d.title,
       url: r?.html_url ?? `${ghUrl}/${p.name}`,
       format: r?.language ?? d.tags[0] ?? "—",
-      status: r ? statusFor(r.pushed_at, now) : null,
-      pushedAt: r?.pushed_at ?? null,
+      status: r ? statusFor(r.worked_at, now, r.archived) : null,
+      pushedAt: r?.worked_at ?? null,
       blurb: d.blurb,
       tags: d.tags,
       isNew: d.isNew,
@@ -57,8 +57,8 @@ const repoRows: Row[] = gh.repos
     slug: r.name,
     url: r.html_url,
     format: r.language ?? "—",
-    status: statusFor(r.pushed_at, now),
-    pushedAt: r.pushed_at,
+    status: statusFor(r.worked_at, now, r.archived),
+    pushedAt: r.worked_at,
     blurb: r.description ?? undefined,
   }));
 
@@ -168,8 +168,8 @@ const jsonLd = {
         <div class="section-head">
           <h2 id="rundown-title">Rundown</h2>
           <p class="section-note">
-            Newest work leads automatically, followed by pinned projects, then every public repo by last push.
-            Status comes from push recency: <span class="st st-live">On air</span> this fortnight,
+            Newest work leads automatically, followed by pinned projects, then every public repo by latest work.
+            Status comes from your last real commit (bot updates and merges don't count): <span class="st st-live">On air</span> this fortnight,
             <span class="st st-ready">Ready</span> within a year, <span class="st st-archive">Archive</span> before that.
           </p>
         </div>
@@ -180,7 +180,7 @@ const jsonLd = {
             <span role="columnheader">Slug</span>
             <span role="columnheader">Format</span>
             <span role="columnheader">Status</span>
-            <span role="columnheader" class="ta-r">Last push</span>
+            <span role="columnheader" class="ta-r">Last work</span>
           </div>
 
           <div class="sheet-break" role="row"><span role="cell">A block · Featured</span></div>
